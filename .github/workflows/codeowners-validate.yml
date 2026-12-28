@@ -1,0 +1,36 @@
+name: Validate CODEOWNERS
+
+on:
+  pull_request:
+    paths:
+      - "CODEOWNERS"
+      - ".github/CODEOWNERS"
+      - "docs/CODEOWNERS"
+  push:
+    branches:
+      - main
+    paths:
+      - "CODEOWNERS"
+      - ".github/CODEOWNERS"
+      - "docs/CODEOWNERS"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: GitHub CODEOWNERS Validator
+        uses: mszostok/codeowners-validator@v0.7.4
+        with:
+          checks: "files,duppatterns,syntax"
+          experimental_checks: "avoid-shadowing"
+          # The "owners" check validates owner existence/access via GitHub API.
+          # Enable it when a token with sufficient access is available:
+          # checks: "files,owners,duppatterns,syntax"
+          # github_access_token: "${{ secrets.GITHUB_TOKEN }}"
+          # owner_checker_repository: "${{ github.repository }}"
