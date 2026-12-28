@@ -1,0 +1,35 @@
+name: Format CODEOWNERS
+
+on:
+  pull_request:
+    paths:
+      - "CODEOWNERS"
+      - ".github/CODEOWNERS"
+      - "docs/CODEOWNERS"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+
+      - name: Format CODEOWNERS
+        uses: Archetypically/format-codeowners@v1
+        id: format-codeowners
+        with:
+          file-path: CODEOWNERS
+          format-style: lined-up
+          remove-empty-lines: "false"
+
+      - name: Commit formatted CODEOWNERS
+        uses: stefanzweifel/git-auto-commit-action@v5
+        if: steps.format-codeowners.outputs.formatted-files != ''
+        with:
+          commit_message: "chore: format CODEOWNERS"
+          file_pattern: ${{ steps.format-codeowners.outputs.formatted-files }}
