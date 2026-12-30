@@ -1,0 +1,24 @@
+title: "[Show and tell]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share something you built or learned using this project.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What did you build or discover?
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Repo, demo, blog post, or screenshot link (optional).
+      placeholder: "https://..."
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: How you used it, tips, or lessons learned (optional).
+      render: markdown

@@ -1,0 +1,25 @@
+title: "[General]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        General conversation that does not fit Q&A, Ideas, or Show and tell.
+        Bugs and actionable feature work belong in Issues.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Discussion kind
+      options:
+        - Community / roadmap
+        - Announcement
+        - Release / version feedback
+        - Meta (process, docs, templates)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: content
+    attributes:
+      label: What would you like to discuss?
+    validations:
+      required: true

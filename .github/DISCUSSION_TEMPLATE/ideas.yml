@@ -1,0 +1,38 @@
+title: "[Idea]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea or enhancement. Mature ideas can be promoted to an issue/PR.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - API / behavior
+        - Documentation
+        - Packaging / distribution
+        - Developer experience
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should change, and what problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Additional details
+      description: Optional sketch, example API, or references.
+  - type: checkboxes
+    id: next
+    attributes:
+      label: Next step
+      options:
+        - label: Looking for feedback only right now
+        - label: I may turn this into an issue / PR later

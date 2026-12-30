@@ -1,0 +1,39 @@
+title: "[Q&A]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for starting a discussion.
+        Please search existing discussions/issues and the README before posting.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Installation / setup
+        - Usage / API
+        - Errors / debugging
+        - Packaging / release
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What are you trying to do? What have you tried?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Minimal example or context
+      description: Code, command, or logs (if relevant).
+      render: python
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Package version, Python version, and OS.
+      placeholder: "python_package x.y.z · Python 3.12 · Linux"
